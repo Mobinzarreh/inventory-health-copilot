@@ -95,7 +95,11 @@ LANGSMITH_TRACING=true
 LANGSMITH_PROJECT=inventory-health-copilot
 ```
 
-It also runs in the terminal, `.\.venv\Scripts\python.exe -m planning_agent.cli "Which GDC parts need an order?"`, and `-m planning_agent.evaluate` runs its test questions.
+It also runs in the terminal, `.\.venv\Scripts\python.exe -m planning_agent.cli "Which GDC parts need an order?"`, and `-m planning_agent.evaluate` runs its test questions: **18 of 18 passed** with Claude Sonnet 5.5 on the committed data, five of them traps (a made-up part, a part missing from the master, a shared part name, a money question, an off-topic request).
+
+Seven questions with screenshots of the answers are in [docs/agent_demo.md](docs/agent_demo.md), for example a what-if move:
+
+![The agent answering a what-if stock move](docs/agent_demo/06_what_if_move.png)
 
 ## Code layout
 
@@ -110,7 +114,7 @@ planning_agent/    agent, prompt, tools, database (a read-only SQLite copy of ou
                    evaluate (the test set)
 dashboard/         data.py reads output/, charts.py and part_charts.py draw, pages/ holds one file per page
 tests/             the pipeline finds every planted problem; the worked example's story holds; repo hygiene
-docs/              dashboard screenshots
+docs/              screenshots: dashboard_demo.md (the six pages) and agent_demo.md (seven questions, the test set)
 ```
 
 Each `src` module also runs on its own and prints a few hand checks, for example `.\.venv\Scripts\python.exe -m src.supply_review`.
