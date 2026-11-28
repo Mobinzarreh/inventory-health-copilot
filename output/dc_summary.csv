@@ -1,0 +1,6 @@
+location,pairs,stockout,short,healthy,excess,no_demand,stockout_share,short_share,healthy_share,excess_share,no_demand_share,pallets_on_hand,pallets_above_26w,dead_stock_pallets,wanted_elsewhere_pallets,unknown_part_pieces,watch_list,timing_flags
+GDC,97,7,17,52,19,2,0.07,0.18,0.54,0.2,0.02,1192.58,270.93,5.3,0.0,111.0,33,0
+PDC1,72,9,14,32,14,3,0.12,0.19,0.44,0.19,0.04,159.25,35.69,26.43,0.0,0.0,18,1
+PDC2,76,11,18,30,13,4,0.14,0.24,0.39,0.17,0.05,133.3,36.43,7.47,0.0,45.0,16,0
+PDC3,79,9,12,34,17,7,0.11,0.15,0.43,0.22,0.09,233.67,59.08,25.57,6.18,0.0,27,0
+All sites,324,36,61,148,63,16,0.11,0.19,0.46,0.19,0.05,1718.8,402.13,64.78,6.18,156.0,94,1

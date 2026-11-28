@@ -1,0 +1,39 @@
+{
+  "seed": 2026,
+  "planted": {
+    "4.1 pairs with demand but no inventory row": 19,
+    "4.10 parts not in the part master": 3,
+    "4.2 all-zero demand rows": 9,
+    "4.3 pairs set aside": 6,
+    "4.4 exact duplicate rows (demand)": 3,
+    "4.4 exact duplicate rows (inventory)": 3,
+    "4.4 exact duplicate rows (parts)": 1,
+    "4.4 exact duplicate rows (supply)": 4,
+    "4.5 look-alike supply lines": 16,
+    "4.6 negative on-hand": 4,
+    "4.7 negative forecast months": 6,
+    "4.8 blank forecast months": 42,
+    "4.9 qpc missing or zero": 3
+  },
+  "unknown_parts": {
+    "SKU979": {
+      "likely_typo_of": "SKU79",
+      "where": "PDC2"
+    },
+    "SKU924": {
+      "likely_typo_of": "SKU24",
+      "where": "GDC"
+    },
+    "SKU973": {
+      "likely_typo_of": "SKU73",
+      "where": "supply"
+    }
+  },
+  "rows": {
+    "parts": 101,
+    "inventory": 307,
+    "supply": 94,
+    "demand": 533
+  },
+  "showcase_part": "SKU16"
+}

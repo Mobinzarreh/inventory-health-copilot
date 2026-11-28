@@ -1,0 +1,101 @@
+part_number,part_description,part_type,planner,qpc,qpc_is_estimate
+SKU42,Gasket Set RH,Seal,Luis Romero,150.0,False
+SKU81,Hydraulic Hose HD,Hydraulic,Maya Patel,10.0,False
+SKU5,Control Module,Electrical,Jordan Blake,100.0,False
+SKU62,Roller Bearing Assy,Bearing,Hana Kim,50.0,False
+SKU93,Pump Seal Kit Pro,Hydraulic,Luis Romero,10.0,False
+SKU1,Work Light LH,Lighting,Jordan Blake,20.0,False
+SKU35,Pump Seal Kit HD,Hydraulic,Omar Haddad,10.0,False
+SKU88,Timing Belt Pro,Belt and Hose,Luis Romero,12.0,False
+SKU75,Shaft Seal HD,Seal,Omar Haddad,100.0,False
+SKU4,Speed Sensor Assy,Sensor,Omar Haddad,24.0,False
+SKU100,Shaft Seal,Seal,Maya Patel,50.0,False
+SKU20,Roller Bearing Assy,Bearing,Luis Romero,50.0,False
+SKU98,Coolant Hose,Belt and Hose,Maya Patel,12.0,False
+SKU46,Pressure Sensor LH,Sensor,Luis Romero,24.0,False
+SKU21,Air Filter XL,Filter,Jordan Blake,24.0,False
+SKU83,Hydraulic Cylinder,Hydraulic,Jordan Blake,6.0,False
+SKU80,Control Module Compact,Electrical,Maya Patel,100.0,False
+SKU89,Pump Seal Kit Assy,Hydraulic,Jordan Blake,20.0,False
+SKU39,Air Filter LH,Filter,Maya Patel,48.0,False
+SKU85,Hex Nut M10 Assy,Fastener,Hana Kim,200.0,True
+SKU34,Pump Seal Kit,Hydraulic,Omar Haddad,10.0,False
+SKU66,Coolant Hose RH,Belt and Hose,Jordan Blake,30.0,False
+SKU25,Hub Bearing HD,Bearing,Hana Kim,40.0,False
+SKU68,Speed Sensor HD,Sensor,Omar Haddad,24.0,False
+SKU52,Relay Assy,Electrical,Maya Patel,10.0,False
+SKU48,Hex Nut M10 XL,Fastener,Maya Patel,200.0,False
+SKU41,LED Lamp XL,Lighting,Omar Haddad,40.0,False
+SKU10,Wiring Harness RH,Electrical,Hana Kim,25.0,True
+SKU69,Roller Bearing RH,Bearing,Hana Kim,20.0,False
+SKU78,Fan Motor RH,Motor,Hana Kim,8.0,False
+SKU51,Water Pump XL,Motor,Maya Patel,4.0,False
+SKU19,Rivet Pack Pro,Fastener,Luis Romero,250.0,True
+SKU99,Water Pump Pro,Motor,Maya Patel,2.0,False
+SKU53,Fuel Filter LH,Filter,Jordan Blake,24.0,False
+SKU87,Oil Filter LH,Filter,Omar Haddad,36.0,False
+SKU91,Gasket Set,Seal,Jordan Blake,50.0,False
+SKU67,O-Ring Kit Compact,Seal,Jordan Blake,150.0,False
+SKU36,Control Module LH,Electrical,Omar Haddad,100.0,False
+SKU13,Timing Belt Compact,Belt and Hose,Omar Haddad,20.0,False
+SKU2,Air Filter Pro,Filter,Hana Kim,36.0,False
+SKU97,Cabin Filter XL,Filter,Maya Patel,36.0,False
+SKU86,Ball Bearing Pro,Bearing,Hana Kim,40.0,False
+SKU17,LED Lamp Pro,Lighting,Jordan Blake,10.0,False
+SKU27,Speed Sensor LH,Sensor,Jordan Blake,24.0,False
+SKU40,Ball Bearing Pro,Bearing,Maya Patel,40.0,False
+SKU6,Hydraulic Cylinder Assy,Hydraulic,Hana Kim,6.0,False
+SKU28,Drive Belt RH,Belt and Hose,Maya Patel,12.0,False
+SKU71,Pump Seal Kit,Hydraulic,Omar Haddad,10.0,False
+SKU30,Gasket Set LH,Seal,Omar Haddad,50.0,False
+SKU18,Pressure Sensor,Sensor,Omar Haddad,24.0,False
+SKU9,Pressure Sensor,Sensor,Maya Patel,24.0,False
+SKU57,Relay HD,Electrical,Luis Romero,100.0,False
+SKU26,Speed Sensor Compact,Sensor,Luis Romero,12.0,False
+SKU58,Hydraulic Hose Gen2,Hydraulic,Jordan Blake,6.0,False
+SKU32,Work Light LH,Lighting,Omar Haddad,10.0,False
+SKU43,Hex Bolt M8 HD,Fastener,Luis Romero,250.0,False
+SKU90,Ball Bearing Assy,Bearing,Maya Patel,50.0,False
+SKU8,Relay XL,Electrical,Luis Romero,100.0,False
+SKU16,Oil Filter,Filter,Jordan Blake,24.0,False
+SKU61,Fan Motor HD,Motor,Jordan Blake,4.0,False
+SKU73,Coolant Hose LH,Belt and Hose,Jordan Blake,20.0,False
+SKU96,Fuel Filter RH,Filter,Jordan Blake,48.0,False
+SKU74,Gasket Set XL,Seal,Luis Romero,50.0,False
+SKU79,Washer Kit,Fastener,Luis Romero,200.0,False
+SKU70,Relay LH,Electrical,Luis Romero,25.0,False
+SKU95,Speed Sensor Gen2,Sensor,Maya Patel,24.0,False
+SKU14,Fan Motor,Motor,Jordan Blake,8.0,False
+SKU76,Hydraulic Cylinder RH,Hydraulic,Hana Kim,10.0,False
+SKU7,Washer Kit Pro,Fastener,Maya Patel,200.0,False
+SKU59,Pressure Sensor XL,Sensor,Luis Romero,12.0,False
+SKU22,Fan Motor XL,Motor,Maya Patel,8.0,False
+SKU45,Hub Bearing Gen2,Bearing,Hana Kim,50.0,False
+SKU77,Hydraulic Hose HD,Hydraulic,Omar Haddad,20.0,False
+SKU24,Water Pump Assy,Motor,Hana Kim,8.0,False
+SKU65,Fan Motor Compact,Motor,Omar Haddad,4.0,False
+SKU44,Hydraulic Cylinder RH,Hydraulic,Omar Haddad,20.0,False
+SKU56,Shaft Seal Assy,Seal,Maya Patel,100.0,False
+SKU82,Temperature Sensor HD,Sensor,Hana Kim,24.0,False
+SKU94,Gasket Set HD,Seal,Hana Kim,150.0,False
+SKU47,LED Lamp,Lighting,Jordan Blake,20.0,False
+SKU11,Work Light Assy,Lighting,Hana Kim,20.0,False
+SKU84,Fuse Kit HD,Electrical,Maya Patel,100.0,False
+SKU92,Hydraulic Cylinder Compact,Hydraulic,Luis Romero,10.0,False
+SKU63,Water Pump XL,Motor,Luis Romero,2.0,False
+SKU72,Water Pump Pro,Motor,Hana Kim,6.0,False
+SKU31,Temperature Sensor LH,Sensor,Hana Kim,24.0,False
+SKU55,Hydraulic Hose,Hydraulic,Hana Kim,20.0,False
+SKU12,Drive Belt RH,Belt and Hose,Luis Romero,30.0,False
+SKU23,Coolant Hose LH,Belt and Hose,Jordan Blake,20.0,False
+SKU54,Oil Filter RH,Filter,Maya Patel,36.0,False
+SKU64,Indicator Lamp Compact,Lighting,Maya Patel,10.0,False
+SKU37,Fuel Filter Gen2,Filter,Hana Kim,24.0,False
+SKU15,Drive Belt,Belt and Hose,Jordan Blake,12.0,False
+SKU49,Hydraulic Hose,Hydraulic,Hana Kim,10.0,False
+SKU60,Roller Bearing,Bearing,Hana Kim,40.0,False
+SKU33,Pressure Sensor HD,Sensor,Maya Patel,12.0,False
+SKU29,Air Filter LH,Filter,Luis Romero,48.0,False
+SKU50,Pump Seal Kit,Hydraulic,Hana Kim,6.0,False
+SKU3,Rivet Pack Pro,Fastener,Jordan Blake,500.0,False
+SKU38,Hub Bearing Gen2,Bearing,Jordan Blake,20.0,False

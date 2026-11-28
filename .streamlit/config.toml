@@ -1,0 +1,27 @@
+# Dashboard settings. Streamlit reads this file when it starts from the repo root.
+
+[browser]
+gatherUsageStats = false  # don't send usage statistics to Streamlit
+
+[client]
+toolbarMode = "viewer"  # hide the developer buttons (Deploy, rerun settings) from people reading the dashboard
+
+[theme]
+base = "light"
+# The palette: teal, charcoal, gray and two light grays. Teal is the accent of the app's frame (buttons, focus,
+# the agent's tile); the charts keep their own colors, where red means Stockout
+primaryColor = "#0d9488"
+backgroundColor = "#fafafa"
+secondaryBackgroundColor = "#f2f2f2"
+textColor = "#222222"
+borderColor = "#e0e0e0"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+
+[theme.sidebar]
+# a charcoal sidebar with light text; no chart is drawn here
+backgroundColor = "#222222"
+secondaryBackgroundColor = "#2e2e2e"
+textColor = "#f2f2f2"
+primaryColor = "#0d9488"
+linkColor = "#ffffff"
+borderColor = "#3a3a3a"

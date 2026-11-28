@@ -1,0 +1,17 @@
+file,column,what_was_fixed,values_changed,raw_spellings,examples
+parts.csv,part_number,part number written one way: SKU and the number,3,3,'SKU75 ' -> 'SKU75'; 'SKU-74' -> 'SKU74'; 'sku44' -> 'SKU44'
+parts.csv,part_type,"label: one spelling, no stray case or spaces",4,4,'BEARING' -> 'Bearing'; 'HYDRAULIC' -> 'Hydraulic'; 'SEAL' -> 'Seal'
+parts.csv,planner,"label: one spelling, no stray case or spaces",9,6,'luis romero ' -> 'Luis Romero'; 'HANA KIM' -> 'Hana Kim'; 'jordan blake ' -> 'Jordan Blake'
+inventory_on_hand.csv,part_number,part number written one way: SKU and the number,16,14,'SKU-52' -> 'SKU52'; 'sku69' -> 'SKU69'; 'SKU-44' -> 'SKU44'
+inventory_on_hand.csv,location,"site name: GDC, PDC1, PDC2 or PDC3",37,15,'Gdc' -> 'GDC'; 'PDC-1' -> 'PDC1'; 'gdc' -> 'GDC'
+inventory_on_hand.csv,on_hand_qty,"number written as text, like '38.0' or '1,041'",38,34,"'1,075' -> '1075'; '1,120' -> '1120'; '257.0' -> '257'"
+inventory_on_hand.csv,snapshot_date,date in another format: MM/DD/YYYY or DD-Mon-YYYY,15,1,'10/22/2026' -> '2026-10-22'
+incoming_supply.csv,part_number,part number written one way: SKU and the number,4,4,' SKU82' -> 'SKU82'; 'SKU0018' -> 'SKU18'; 'SKU-45' -> 'SKU45'
+incoming_supply.csv,destination,"site name: GDC, PDC1, PDC2 or PDC3",14,9,'PDC 2' -> 'PDC2'; 'GDC ' -> 'GDC'; 'pdc3' -> 'PDC3'
+incoming_supply.csv,qty,"number written as text, like '38.0' or '1,041'",14,11,'48.0' -> '48'; '24.0' -> '24'; '20.0' -> '20'
+incoming_supply.csv,eta_date,date in another format: MM/DD/YYYY or DD-Mon-YYYY,42,34,'12/31/2026' -> '2026-12-31'; '01/05/2027' -> '2027-01-05'; '11/04/2026' -> '2026-11-04'
+demand_forecast_monthly.csv,part_number,part number written one way: SKU and the number,17,17,'SKU-84' -> 'SKU84'; ' SKU24' -> 'SKU24'; 'SKU8 ' -> 'SKU8'
+demand_forecast_monthly.csv,location,"site name: GDC, PDC1, PDC2 or PDC3",49,14,'PDC1 ' -> 'PDC1'; 'Global DC' -> 'GDC'; 'Gdc' -> 'GDC'
+demand_forecast_monthly.csv,ship_to,"site name: GDC, PDC1, PDC2 or PDC3",18,11,'PDC-3' -> 'PDC3'; 'PDC3 ' -> 'PDC3'; 'pdc1' -> 'PDC1'
+demand_forecast_monthly.csv,demand_type,demand type: Direct or Replenishment,43,6,'replenishment' -> 'Replenishment'; 'DIRECT' -> 'Direct'; 'direct' -> 'Direct'
+demand_forecast_monthly.csv,the 24 forecast months,"number written as text, like '38.0' or '1,041'",656,104,'0.0' -> '0'; '99.0' -> '99'; '18.0' -> '18'

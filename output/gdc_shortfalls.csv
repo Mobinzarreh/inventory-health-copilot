@@ -1,0 +1,34 @@
+part_number,status,on_hand_qty,run_out_date,next_po_eta,worst_backorder,pallets_short,pdc_restock_not_sent,stock_jan31,action
+SKU85,Short,520.0,2026-11-19,2027-01-07,1159.0,5.8,0.0,578.0,expedite the open PO and check it covers the gap
+SKU94,Healthy,659.0,2026-11-20,,1091.0,7.27,300.0,-1091.0,no PO lands after the run-out: order now
+SKU75,Short,206.0,2026-11-01,,608.0,6.08,238.0,-608.0,no PO lands after the run-out: order now
+SKU7,Short,109.0,2026-11-28,2027-01-08,532.0,2.66,0.0,1.0,expedite the open PO and check it covers the gap
+SKU54,Short,105.0,2026-11-11,,454.0,12.61,180.0,-454.0,no PO lands after the run-out: order now
+SKU73,Stockout,-14.0,2026-10-22,,252.0,12.6,160.0,-252.0,no PO lands after the run-out: order now
+SKU87,Stockout,-14.0,2026-10-22,,248.0,6.89,108.0,-248.0,no PO lands after the run-out: order now
+SKU62,Healthy,421.0,2026-12-14,,221.0,4.42,0.0,-221.0,no PO lands after the run-out: order now
+SKU47,Stockout,-4.0,2026-10-22,,178.0,8.9,40.0,-178.0,no PO lands after the run-out: order now
+SKU8,Short,24.0,2026-11-01,2027-01-10,178.0,1.78,0.0,-18.0,expedite the open PO and check it covers the gap
+SKU89,Short,18.0,2026-11-01,2027-01-03,159.0,7.95,0.0,-40.0,expedite the open PO and check it covers the gap
+SKU39,Short,13.0,2026-11-01,2027-01-05,131.0,2.73,0.0,-24.0,expedite the open PO and check it covers the gap
+SKU42,Short,31.0,2026-10-29,2026-11-29,122.0,0.81,0.0,-3.0,expedite the open PO and check it covers the gap
+SKU9,Short,38.0,2026-11-01,,98.0,4.08,43.0,-98.0,no PO lands after the run-out: order now
+SKU59,Stockout,0.0,2026-10-22,,96.0,8.0,0.0,-96.0,no PO lands after the run-out: order now
+SKU37,Short,70.0,2026-11-01,2026-12-07,79.0,3.29,23.0,-76.0,expedite the open PO and check it covers the gap
+SKU70,Stockout,0.0,2026-10-22,2026-11-26,74.0,2.96,25.0,-74.0,expedite the open PO and check it covers the gap
+SKU24,Short,26.0,2026-11-11,,73.0,9.12,24.0,-73.0,no PO lands after the run-out: order now
+SKU26,Healthy,70.0,2026-11-09,2026-12-24,68.0,5.67,0.0,138.0,expedite the open PO and check it covers the gap
+SKU32,Short,3.0,2026-10-30,,66.0,6.6,30.0,-66.0,no PO lands after the run-out: order now
+SKU1,Healthy,64.0,2026-12-09,2027-01-14,60.0,3.0,0.0,32.0,expedite the open PO and check it covers the gap
+SKU65,Stockout,0.0,2026-10-23,2026-11-16,33.0,8.25,12.0,-33.0,expedite the open PO and check it covers the gap
+SKU38,Healthy,32.0,2026-11-15,,28.0,1.4,0.0,-28.0,no PO lands after the run-out: order now
+SKU83,Stockout,0.0,2026-10-24,,27.0,4.5,12.0,-27.0,no PO lands after the run-out: order now
+SKU15,Short,7.0,2026-11-01,2026-12-17,23.0,1.92,0.0,8.0,expedite the open PO and check it covers the gap
+SKU35,Short,1.0,2026-11-01,2026-11-23,23.0,2.3,0.0,-12.0,expedite the open PO and check it covers the gap
+SKU31,Healthy,45.0,2026-12-18,2027-01-10,18.0,0.75,0.0,62.0,expedite the open PO and check it covers the gap
+SKU63,Short,3.0,2026-11-08,2027-01-07,16.0,8.0,0.0,15.0,expedite the open PO and check it covers the gap
+SKU99,Short,1.0,2026-11-05,,13.0,6.5,4.0,-13.0,no PO lands after the run-out: order now
+SKU22,Short,6.0,2026-11-01,2026-11-07,12.0,1.5,0.0,5.0,expedite the open PO and check it covers the gap
+SKU92,Healthy,95.0,2026-12-19,2026-12-28,7.0,0.7,0.0,48.0,expedite the open PO and check it covers the gap
+SKU49,Healthy,70.0,2026-12-03,2026-12-14,6.0,0.6,0.0,51.0,expedite the open PO and check it covers the gap
+SKU98,Healthy,56.0,2027-01-24,,6.0,0.5,0.0,-6.0,no PO lands after the run-out: order now
