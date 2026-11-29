@@ -85,7 +85,9 @@ The workbook `output/inventory_health_check.xlsx` holds these tables as sheets, 
 
 ## The planning agent
 
-The app opens on the agent. It needs an API key for an OpenAI-compatible gateway (ASU CreateAI by default) in a `.env` file in the repo root, which `.gitignore` keeps out of git. Without the key, the dashboard still works.
+The app opens on the agent. The agent reaches its models through ASU CreateAI, an OpenAI-compatible gateway, so it needs an `ASU_CREATEAI_API_KEY` in a `.env` file in the repo root, which `.gitignore` keeps out of git.
+
+**No CreateAI key?** Everything except the chat still works: the pipeline, the outputs and every dashboard page. To see the agent without running it, read [docs/agent_demo.md](docs/agent_demo.md). To run it on another OpenAI-compatible endpoint (OpenAI, Azure OpenAI, or a self-hosted model), change `CREATEAI_URL`, the key name and the model names in `MODELS` at the top of `planning_agent/agent.py`.
 
 ```
 ASU_CREATEAI_API_KEY=...
