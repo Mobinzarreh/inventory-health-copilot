@@ -2,6 +2,8 @@
 
 **A supply-chain inventory health check and an AI planning agent for a multi-echelon service-parts network.** It answers the questions a planning manager asks every week: how long will today's stock last, which parts and sites are at risk, does the supply already on order fix it, and what should the planner do first? Every number comes from SQL and code, never from the language model.
 
+**[Try the live app](https://inventory-health-copilot-ka2k2sxu9sibzr89usdxpv.streamlit.app/)** on Streamlit Community Cloud. If nobody has visited for a while, it can take up to a minute to wake up.
+
 ![The four questions](docs/dashboard_demo/01_four_questions.png)
 
 ## What it does
