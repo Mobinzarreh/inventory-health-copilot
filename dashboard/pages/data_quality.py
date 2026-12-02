@@ -29,7 +29,7 @@ def quality_tiles(totals: pd.Series, flag_count: int) -> None:
     tiles[1].metric("Values standardized", f"{totals['Values standardized']:,}", border=True, height="stretch",
                     help="Spellings, numbers and dates written one standard way. What a value means never changes.")
     tiles[2].metric("Values filled or estimated", totals["Values filled or estimated"], border=True, height="stretch",
-                    help="Blank and negative forecast months filled from their neighbours, and pallet sizes (qpc) "
+                    help="Blank and negative forecast months filled from their neighbors, and pallet sizes (qpc) "
                          "estimated. Each one is on the flag list with its old and new value.")
     tiles[3].metric("Flags to check", flag_count, border=True, height="stretch",
                     help="Every finding, with what was found and what it might mean.")

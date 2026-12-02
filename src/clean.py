@@ -155,12 +155,12 @@ def flag_filled_cells(demand: pd.DataFrame, original: pd.DataFrame, filled: pd.D
 
 
 def fill_forecast_gaps(demand: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """4.7 and 4.8: negative months become blanks, then each blank gets the average of its neighbours."""
+    """4.7 and 4.8: negative months become blanks, then each blank gets the average of its neighbors."""
     original = demand[FORECAST_MONTHS]
     is_negative = original < 0
     is_blank = original.isna()
     # 4.7: a negative month is not a valid forecast, so it is filled like a blank
-    # 4.8: for a single gap, linear interpolation is the average of the two neighbours,
+    # 4.8: for a single gap, linear interpolation is the average of the two neighbors,
     # and a gap in the last month takes the month before it
     filled = original.mask(is_negative).interpolate(axis=1)
     if filled.isna().any().any():
@@ -232,7 +232,7 @@ def clean_all(tables: dict[str, pd.DataFrame]) -> tuple[dict[str, pd.DataFrame],
     # 4.9 missing qpc: estimated from restock months as received, before 4.7/4.8 fill any of them
     clean["parts"], qpc_flags = estimate_missing_qpc(clean["parts"], clean["demand"])
     flags.append(qpc_flags)
-    # 4.7 and 4.8 negative and blank forecast months: fill from the neighbouring months
+    # 4.7 and 4.8 negative and blank forecast months: fill from the neighboring months
     clean["demand"], gap_flags = fill_forecast_gaps(clean["demand"])
     flags.append(gap_flags)
     # 4.10 parts not in the part master: keep, flag

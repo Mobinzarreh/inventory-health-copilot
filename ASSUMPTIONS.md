@@ -64,7 +64,7 @@ Nothing is dropped or changed silently: every row set aside, changed or odd gets
 
 **4.6 Negative on-hand is kept as a backorder.** Most likely orders taken while the shelf was empty. Resetting to 0 would hide pieces already owed: incoming supply fills the backorder first. WOS is 0 and status is Stockout. *Code: `flag_negative_on_hand` in `src/clean.py`.*
 
-**4.7 A negative forecast month is treated as a blank and filled as in 4.8.** Neither demand nor a planned shipment can be negative. Zero would understate the month, and flipping the sign fits some cells but not others; the average of the neighbouring months fits all of them. *Code: `fill_forecast_gaps` in `src/clean.py`.*
+**4.7 A negative forecast month is treated as a blank and filled as in 4.8.** Neither demand nor a planned shipment can be negative. Zero would understate the month, and flipping the sign fits some cells but not others; the average of the neighboring months fits all of them. *Code: `fill_forecast_gaps` in `src/clean.py`.*
 
 **4.8 A blank forecast month gets the average of the month before and the month after** (the last month takes the month before). A blank means unknown, not zero. None falls in the first three months, the WOS window, so WOS uses only real forecast numbers. Filled restock months are not rounded to pallets. *Code: `fill_forecast_gaps` in `src/clean.py`.*
 
@@ -140,7 +140,7 @@ Nothing is dropped or changed silently: every row set aside, changed or odd gets
 
 **Known limits:**
 - The real restock cadence and GDC to PDC transit time are unknown, taken as once a month on the 1st and zero.
-- Demand is the expected pace, not random, so run-out dates are expected dates and safety stock is not modelled.
+- Demand is the expected pace, not random, so run-out dates are expected dates and safety stock is not modeled.
 - Each PO lands in full on its ETA.
 - Moves are matched greedily, biggest need first, not optimized, and have no minimum size.
 

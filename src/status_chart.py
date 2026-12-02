@@ -12,7 +12,7 @@ from src.config import LOCATIONS, ROOT
 from src.status import STATUS_ORDER
 
 # Too little stock in warm colors, Healthy as a neutral gray (nothing to act on), too much in blue, and
-# No demand as a darker gray off the scale. Checked for color-blind readers: neighbours stay apart.
+# No demand as a darker gray off the scale. Checked for color-blind readers: neighbors stay apart.
 STATUS_COLORS = {"Stockout": "#d03b3b", "Short": "#ec835a", "Healthy": "#c3c2b7", "Excess": "#2a78d6", "No demand": "#898781"}
 LABEL_INK = {"Stockout": "#ffffff", "Short": "#ffffff", "Healthy": "#0b0b0b", "Excess": "#ffffff", "No demand": "#ffffff"}
 LEGEND_TEXT = {"Stockout": "Stockout (no stock)", "Short": "Short (under 4 weeks)", "Healthy": "Healthy (4 to 26 weeks)",
@@ -26,7 +26,7 @@ MIN_LABEL_SHARE = 0.045  # a segment narrower than this has no room for its labe
 
 
 def draw_status_bar(ax, row_y: float, shares: pd.Series) -> None:
-    """One 100% bar, segments in status order, each labelled with its share when the label fits."""
+    """One 100% bar, segments in status order, each labeled with its share when the label fits."""
     left = 0.0
     for status in STATUS_ORDER:
         share = shares[status]

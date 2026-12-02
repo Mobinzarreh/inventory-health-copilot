@@ -69,7 +69,7 @@ def data_decisions(flags: pd.DataFrame) -> list[str]:
         "or removed.",
         "**Nothing is dropped or changed silently.** Only exact copies are dropped, and every drop, fill and odd "
         "value gets a flag with what it might mean.",
-        f"**A blank or negative forecast month takes the average of its neighbours.** It keeps the pace of "
+        f"**A blank or negative forecast month takes the average of its neighbors.** It keeps the pace of "
         f"demand, and {in_window} of the {len(filled)} filled months fall in Nov to Jan, the months WOS uses.",
     ]
 
