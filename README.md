@@ -95,7 +95,15 @@ ASU_CREATEAI_API_KEY=...
 LANGSMITH_API_KEY=...
 LANGSMITH_TRACING=true
 LANGSMITH_PROJECT=inventory-health-copilot
+# optional: lift the public demo's question cap and offer every model on your own machine
+DEMO_LIMITS=off
 ```
+
+**On Streamlit Community Cloud** the app runs from `app.py` on Python 3.12, and the same keys go in the app's secrets in TOML form (`ASU_CREATEAI_API_KEY = "..."`). A public link needs limits, so these are built in:
+
+- 20 questions per visit and 100 a day across all visitors, on one model (Claude Sonnet 5.5). `DEMO_LIMITS=off` lifts these two.
+- Each model call writes at most 4,000 tokens.
+- A SQL query that runs over 3 seconds or returns over 50,000 rows is stopped, and the agent is told to group or filter instead.
 
 It also runs in the terminal, `.\.venv\Scripts\python.exe -m planning_agent.cli "Which GDC parts need an order?"`, and `-m planning_agent.evaluate` runs its test questions: **18 of 18 passed** with Claude Sonnet 5.5 on the committed data, five of them traps (a made-up part, a part missing from the master, a shared part name, a money question, an off-topic request).
 
@@ -113,7 +121,7 @@ src/               one module per step: config, load_raw, standardize, clean, ma
                    generator) and examples (example parts and planners picked from the data)
 app.py             the app: the planning agent first, then the dashboard
 planning_agent/    agent, prompt, tools, database (a read-only SQLite copy of output/), chat_page, cli,
-                   evaluate (the test set)
+                   evaluate (the test set), public_demo (secrets and limits for the hosted app)
 dashboard/         data.py reads output/, charts.py and part_charts.py draw, pages/ holds one file per page
 tests/             the pipeline finds every planted problem; the worked example's story holds; repo hygiene
 docs/              screenshots: dashboard_demo.md (the six pages) and agent_demo.md (seven questions, the test set)

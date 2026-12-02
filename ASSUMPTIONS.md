@@ -150,6 +150,7 @@ Nothing is dropped or changed silently: every row set aside, changed or odd gets
 - Each tool sends its full table or chart straight to the page. The model sees only a preview (the first 20 rows and the row count), enough to write its answer, and its advice comes from the pipeline's verdict and action columns. "How I got this" under each answer shows every step and its SQL.
 - The what-if shows today's WOS and status at both sites (5.2, 5.3). It does not rerun the projection to Jan 31, and the answer says so.
 - The model runs through an OpenAI-compatible gateway (ASU CreateAI by default); the app offers Claude and GPT models.
+- The app is meant to be shared by link, so it has limits. Each model call writes at most 4,000 tokens. A query that runs over 3 seconds or returns over 50,000 rows is stopped and the model is asked to group or filter (the biggest table has about 33,000 rows). The public demo answers 20 questions per visit and 100 a day on one model; `DEMO_LIMITS=off` lifts those two for local use (`planning_agent/public_demo.py`).
 - `planning_agent/evaluate.py` checks the agent on a question set built from the data (`src/examples.py`): the right tool, the right facts, and no number that appears nowhere in what the model saw.
 
 *Code: `planning_agent/` (`tools.py` for the tools, `prompt.py` for the rules).*

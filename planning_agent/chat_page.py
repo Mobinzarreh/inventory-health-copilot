@@ -15,10 +15,11 @@ import streamlit as st
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.errors import GraphRecursionError
 from sqlalchemy import Engine
-from streamlit.errors import StreamlitSecretNotFoundError
 
-from planning_agent.agent import DEFAULT_MODEL, MODELS, ask, build_agent, message_text
+from planning_agent.agent import DEFAULT_MODEL, ask, build_agent, message_text
 from planning_agent.database import build_database
+from planning_agent.public_demo import (QUESTIONS_PER_VISIT, count_question, limits_on, load_secrets, model_names,
+                                        question_limit)
 from planning_agent.tools import CHART_TITLES, PAGE_ROWS, readable
 from dashboard.charts import NO_TOOLBAR
 from dashboard.data import load_tables, number_columns
@@ -60,17 +61,6 @@ STYLE = """
 .st-key-examples button:hover {border-color: #0d9488; color: #0d9488; background: #ffffff;}
 </style>
 """
-
-
-def load_secrets() -> None:
-    """On Streamlit Cloud the keys sit in the app's secrets. Copy them to the environment, where the code reads them."""
-    try:
-        secrets = dict(st.secrets)
-    except StreamlitSecretNotFoundError:  # running locally: the keys come from .env
-        return
-    for name, value in secrets.items():
-        if isinstance(value, str):
-            os.environ.setdefault(name, value)
 
 
 @st.cache_resource
@@ -266,11 +256,16 @@ def finish_job(agent, job: dict) -> None:
 
 def sidebar() -> str:
     """The model picker and a fresh start. Changing the model starts a new conversation."""
-    names = list(MODELS)
+    names = model_names()
+    one_model = len(names) == 1
     model_name = st.sidebar.selectbox("Model", names, index=names.index(DEFAULT_MODEL), key="model",
-                                      on_change=new_conversation,
-                                      help="Changing the model starts a new conversation.")
+                                      on_change=new_conversation, disabled=one_model,
+                                      help="The public demo runs on one model." if one_model
+                                      else "Changing the model starts a new conversation.")
     st.sidebar.button("New conversation", icon=":material/add_comment:", on_click=new_conversation, width="stretch")
+    if limits_on():
+        left = max(QUESTIONS_PER_VISIT - st.session_state.get("questions_asked", 0), 0)
+        st.sidebar.caption(f"Public demo: {left} of {QUESTIONS_PER_VISIT} questions left on this visit.")
     st.sidebar.divider()
     st.sidebar.caption("The agent reads the same tables as the dashboard. The model picks a tool and writes "
                        "read-only SQL. Every number, table and chart comes from the data and our code, not from "
@@ -348,11 +343,16 @@ if job:
     past = past[:job["turns_before"]]  # the running question is drawn live below, not from its half-saved state
 for turn in past:
     show_turn(turn)
-typed = st.chat_input("Ask the planning agent, for example: which GDC parts need an order?", disabled=job is not None)
+blocked = question_limit()  # the public demo's cap, None while questions are left
+if blocked and not job:
+    st.info(blocked, icon=":material/info:")
+typed = st.chat_input("Ask the planning agent, for example: which GDC parts need an order?",
+                      disabled=job is not None or blocked is not None)
 question = typed or question
 if job:
     watch_job(job)
     finish_job(agent, job)
-elif question:
+elif question and not blocked:
+    count_question()
     start_job(agent, question, model_name, len(past))
     st.rerun()  # the next run watches the job, with the input box locked until it is done

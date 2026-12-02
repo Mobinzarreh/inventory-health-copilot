@@ -12,6 +12,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from langchain.tools import ToolRuntime, tool
 from sqlalchemy import Engine
+from sqlalchemy.exc import OperationalError
 
 from dashboard.charts import (biggest_stockout_rise, flags_by_issue_chart, most_at_risk, run_out_chart,
                               run_out_takeaway, run_out_weeks, status_change_takeaway, status_counts,
@@ -19,6 +20,7 @@ from dashboard.charts import (biggest_stockout_rise, flags_by_issue_chart, most_
                               tied_up_chart, tied_up_pallets, tied_up_takeaway, transition_chart, unknown_parts_text)
 from dashboard.data import load_clean_demand, load_tables, part_label
 from dashboard.part_charts import daily_stock_chart, demand_chart, site_table
+from planning_agent.database import QUERY_SECONDS
 from src.status_chart import INK_SECONDARY, STATUS_COLORS
 from src.config import FORECAST_MONTHS, LOCATIONS
 from src.standardize import standardize_part_number
@@ -28,6 +30,9 @@ from src.weeks_of_supply import WOS_MONTHS
 MODEL_ROWS = 20  # what the model reads: enough to answer, few enough to keep each step quick
 PAGE_ROWS = 1000  # what the page shows under an answer
 CHART_ROWS = 5000  # more points than this is a query that forgot to group
+# the biggest table, daily_stock, has about 33,000 rows. A result past this is a join gone wrong, and holding it all
+# in memory could take the app down, so the read stops here
+QUERY_ROWS = 50_000
 # for series that aren't statuses: the four reference hues that don't clash with the status colors
 # (red, orange, blue and grays), checked for color-blind readers on the dashboard's background
 SERIES_COLORS = ["#1baf7a", "#6250d6", "#eda100", "#e87ba4"]
@@ -62,12 +67,30 @@ class Context:
 
 
 def read_query(query: str, engine: Engine) -> pd.DataFrame:
-    """Run one SELECT. Anything else is refused here, on top of the database being read-only."""
+    """Run one SELECT. Anything else is refused here, on top of the database being read-only.
+
+    A query that runs past QUERY_SECONDS or returns more than QUERY_ROWS rows is refused too, with a message the
+    model can act on.
+    """
     words = query.split(maxsplit=1)
     # a PRAGMA could switch the read-only lock off, so only SELECT and WITH get through
     if not words or words[0].upper() not in ("SELECT", "WITH"):
         raise ValueError("only one SELECT (or WITH ... SELECT) query is allowed")
-    return pd.read_sql(query, engine)
+    try:
+        # read one row past the limit, never the whole result, to tell "just fits" from "too big"
+        chunks = pd.read_sql(query, engine, chunksize=QUERY_ROWS + 1)
+        try:
+            rows = next(chunks)
+        finally:
+            chunks.close()  # hands the connection back, with any rows left unread
+    except (OperationalError, pd.errors.DatabaseError) as error:  # pandas wraps SQLite's error in its own
+        if "interrupted" in str(error):
+            raise ValueError(f"the query ran over {QUERY_SECONDS} s and was stopped. Join on keys, group or "
+                             "filter so it does less work") from None
+        raise
+    if len(rows) > QUERY_ROWS:
+        raise ValueError(f"the query returns over {QUERY_ROWS:,} rows. Group or filter it first")
+    return rows
 
 
 def preview(table: pd.DataFrame) -> str:

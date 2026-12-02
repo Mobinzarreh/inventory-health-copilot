@@ -22,6 +22,8 @@ MODELS = {"Claude Sonnet 5.5": "aws/claude5_5_sonnet", "Claude Opus 5.5": "aws/c
           "GPT-5.5": "openai/gpt5_5"}
 DEFAULT_MODEL = "Claude Sonnet 5.5"
 STEP_LIMIT = 20  # graph steps per question, about 9 tool calls: enough for a careful answer, not for a loop
+# tokens the model may write per call. An answer or a tool call takes a few hundred, so this only stops a runaway
+MAX_TOKENS = 4000
 
 load_dotenv(ROOT / ".env")  # locally. On Streamlit Cloud the keys come from its secrets instead
 
@@ -31,7 +33,7 @@ def chat_model(model_name: str) -> ChatOpenAI:
     # a call normally takes 2 to 25 s, but the gateway now and then stalls one for over a minute: give up at
     # 45 s and retry, rather than keep the planner waiting
     return ChatOpenAI(model=MODELS[model_name], base_url=CREATEAI_URL, api_key=os.environ["ASU_CREATEAI_API_KEY"],
-                      temperature=0, timeout=45, max_retries=2)
+                      temperature=0, timeout=45, max_retries=2, max_tokens=MAX_TOKENS)
 
 
 def build_agent(model_name: str, memory: InMemorySaver):
